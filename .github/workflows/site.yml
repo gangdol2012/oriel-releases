@@ -3,8 +3,12 @@
 # removed, and when the page's own files change.
 #
 # Only the main branch may deploy the page, and a run started by a release
-# belongs to the release's tag. So a release only starts a second run of this
-# workflow on main, and that one builds and deploys.
+# belongs to the release's tag (and uses this file as it was at that tag). So
+# a release only starts a second run of this workflow on main, and that one
+# builds and deploys. A release whose tag is older than this file (v1.2.4 and
+# before) starts nothing useful when it is edited: the daily run picks the
+# change up, or start one by hand:
+#   gh workflow run site.yml --repo gangdol2012/oriel-releases --ref main
 name: Website
 
 on:
@@ -14,6 +18,8 @@ on:
   release:
     types: [published, unpublished, edited, deleted]
   workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * *"
 
 permissions:
   contents: read

@@ -22,4 +22,4 @@ Open `Oriel-<version>.dmg` and drag Oriel to Applications.
 
 ## The website
 
-`site/` holds the download page at https://gangdol2012.github.io/oriel-releases/. It is built from this repository's releases by `site/build.py` and rebuilt by itself whenever a release is published, changed or removed (`.github/workflows/site.yml`). To look at it locally: `python3 site/build.py`, then open `_site/index.html`.
+`site/` holds the download page at https://gangdol2012.github.io/oriel-releases/. It is built from this repository's releases by `site/build.py` and rebuilt by itself whenever a release is published, changed or removed, and once a day (`.github/workflows/site.yml`). To rebuild it by hand: `gh workflow run site.yml --repo gangdol2012/oriel-releases --ref main`. To look at it locally: `python3 site/build.py`, then open `_site/index.html`.
