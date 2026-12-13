@@ -1,6 +1,10 @@
 # Builds the download page from this repository's releases and puts it on
 # GitHub Pages. Runs by itself whenever a release is published, changed or
 # removed, and when the page's own files change.
+#
+# Only the main branch may deploy the page, and a run started by a release
+# belongs to the release's tag. So a release only starts a second run of this
+# workflow on main, and that one builds and deploys.
 name: Website
 
 on:
@@ -17,11 +21,24 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
-  cancel-in-progress: true
+  group: pages-${{ github.event_name == 'release' && 'release' || 'deploy' }}
+  cancel-in-progress: ${{ github.event_name != 'release' }}
 
 jobs:
+  release:
+    if: github.event_name == 'release'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Rebuild the page from main
+        run: gh workflow run site.yml --repo "$GITHUB_REPOSITORY" --ref "$BRANCH"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.event.repository.default_branch }}
+
   build:
+    if: github.event_name != 'release'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
