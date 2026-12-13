@@ -2,7 +2,7 @@
 
 Windows 11 on your Mac.
 
-**[Download the latest version](https://github.com/gangdol2012/oriel-releases/releases/latest)**
+**[Download Oriel](https://gangdol2012.github.io/oriel-releases/)** · [all versions](https://github.com/gangdol2012/oriel-releases/releases)
 
 ## Requirements
 
@@ -19,3 +19,7 @@ Open `Oriel-<version>.dmg` and drag Oriel to Applications.
 - `Oriel-<version>.dmg`: the app, signed and notarized by Apple
 - `Oriel-<version>-source.tar.gz`: source code of the open-source parts under the GPL, LGPL and similar licenses, as built for that version (QEMU with Oriel's changes, Samba and more; see Help > Open-Source Licenses in Oriel)
 - `SHA256SUMS`: checksums of both
+
+## The website
+
+`site/` holds the download page at https://gangdol2012.github.io/oriel-releases/. It is built from this repository's releases by `site/build.py` and rebuilt by itself whenever a release is published, changed or removed (`.github/workflows/site.yml`). To look at it locally: `python3 site/build.py`, then open `_site/index.html`.
